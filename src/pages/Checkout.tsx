@@ -18,6 +18,7 @@ import { ApiService } from "../lib/apiClient";
 import { useCoupons } from "../context/CouponContext";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
+import { trackBeginCheckout, trackPurchase } from "../lib/analytics";
 import "./Checkout.css";
 
 type AddressForm = {
@@ -384,6 +385,27 @@ export default function Checkout() {
     () => Math.max(0, subtotal - discountAmount + deliveryFee),
     [deliveryFee, subtotal, discountAmount]
   );
+
+  // Google Analytics 4 (GA4): track begin_checkout once per checkout session
+  const beginCheckoutTrackedRef = useRef(false);
+  useEffect(() => {
+    if (items.length > 0 && !beginCheckoutTrackedRef.current) {
+      beginCheckoutTrackedRef.current = true;
+      trackBeginCheckout({
+        value: total,
+        currency: "INR",
+        coupon: appliedCoupon?.code,
+        items: items.map((item) => ({
+          item_id: String(item.product.id),
+          item_name: item.product.name,
+          item_category: item.product.category || "Tea",
+          item_variant: String(item.variant || item.weight || ""),
+          price: item.price,
+          quantity: item.quantity,
+        })),
+      });
+    }
+  }, [items, total, appliedCoupon]);
 
   const handleApplyCoupon = () => {
     setCouponError("");
@@ -1243,6 +1265,24 @@ export default function Checkout() {
                 razorpaySignature: response.razorpay_signature,
                 paymentMethod: verifyResult.paymentMethod || "Razorpay Online Payment",
               };
+
+              // Google Analytics 4 (GA4): Track verified successful purchase (Strictly excludes PII)
+              trackPurchase({
+                transaction_id: confirmedOrder.id,
+                value: confirmedOrder.total,
+                currency: "INR",
+                tax: 0,
+                shipping: confirmedOrder.deliveryFee || 0,
+                coupon: confirmedOrder.couponCode || undefined,
+                items: confirmedOrder.items.map((item) => ({
+                  item_id: String(item.productId || item.id || ""),
+                  item_name: item.name,
+                  item_category: item.category || "Tea",
+                  item_variant: String(item.variant || item.weight || ""),
+                  price: item.price,
+                  quantity: item.quantity,
+                })),
+              });
 
               addOrder(confirmedOrder);
               try {

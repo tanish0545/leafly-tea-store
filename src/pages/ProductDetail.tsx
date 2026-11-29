@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -14,6 +14,7 @@ import Footer from "../components/Footer";
 import SEO from "../components/SEO";
 import { generateProductSchema, generateTeawareSchema, generateBreadcrumbSchema } from "../lib/seoData";
 import "./ProductDetail.css";
+import { trackViewItem } from "../lib/analytics";
 
 interface CustomerReview {
   id: string;
@@ -370,6 +371,24 @@ export default function ProductDetail() {
   const currentWeight = currentVariantData.weight;
 
   const wishlisted = isInWishlist(product.id);
+
+  // Google Analytics 4 (GA4): Track view_item for product / variant view
+  const viewItemTrackedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (product && product.id) {
+      const key = `${product.id}-${activeVariant}`;
+      if (viewItemTrackedRef.current !== key) {
+        viewItemTrackedRef.current = key;
+        trackViewItem({
+          item_id: String(product.id),
+          item_name: product.name,
+          item_category: product.category || "Tea",
+          item_variant: activeVariant,
+          price: currentPrice,
+        });
+      }
+    }
+  }, [product, activeVariant, currentPrice]);
 
   const handleAddToCart = () => {
     if (addingToCart || !inStock || isDeactivated) return;

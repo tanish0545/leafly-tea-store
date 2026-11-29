@@ -15,6 +15,7 @@ import PageTransition from "./components/PageTransition";
 import FloatingLeaves from "./components/FloatingLeaves";
 import FlyToCart from "./components/FlyToCart";
 import LeafCursor from "./components/LeafCursor";
+import AnalyticsTracker from "./components/AnalyticsTracker";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "./context/AuthContext";
 import { CartProvider, useCart } from "./context/CartContext";
@@ -81,6 +82,7 @@ function App() {
                   <OrderProvider>
                     <CouponProvider>
                       <BrowserRouter>
+                      <AnalyticsTracker />
                       <DevToolsProtection />
                       <ScrollToTop />
                       <BrandLoader />

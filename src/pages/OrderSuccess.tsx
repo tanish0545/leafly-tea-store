@@ -10,6 +10,7 @@ import DeliveryAnimation from "../components/DeliveryAnimation";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
 import TaxInvoiceModal from "../components/TaxInvoiceModal";
+import { trackPurchase } from "../lib/analytics";
 import "./OrderSuccess.css";
 import "./Orders.css";
 
@@ -59,6 +60,34 @@ export default function OrderSuccess() {
   const [verificationError, setVerificationError] = useState<string | null>(null);
 
   const order = latestOrder || persistedOrder;
+
+  // Google Analytics 4 (GA4): Track purchase for verified successful online payments
+  // Idempotent via sessionStorage so page refreshes never double count.
+  // Strictly ignores failed, cancelled, or unverified orders.
+  useEffect(() => {
+    if (!order || !order.id) return;
+    const isPaid = (order.paymentStatus || "").toLowerCase() === "paid";
+    const isConfirmed = (order.orderStatus || order.status || "").toLowerCase() === "confirmed";
+
+    if (isPaid && isConfirmed) {
+      trackPurchase({
+        transaction_id: order.id,
+        value: order.total,
+        currency: "INR",
+        tax: 0,
+        shipping: order.deliveryFee || 0,
+        coupon: order.couponCode || undefined,
+        items: (order.items || []).map((item) => ({
+          item_id: String(item.productId || item.id || ""),
+          item_name: item.name,
+          item_category: item.category || "Tea",
+          item_variant: String(item.variant || item.weight || ""),
+          price: item.price,
+          quantity: item.quantity,
+        })),
+      });
+    }
+  }, [order]);
 
   useEffect(() => {
     if (showInvoice) {

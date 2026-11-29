@@ -80,6 +80,7 @@ const CartContext = createContext<
 const STORAGE_KEY = "leafly-cart-v2";
 
 import AddedToRitualModal from "../components/AddedToRitualModal";
+import { trackAddToCart } from "../lib/analytics";
 
 export function isTeawareItem(
   product?: CartProduct | null,
@@ -380,6 +381,16 @@ export function CartProvider({
       itemPrice = Number(product.variants[variant]!.price);
       itemOldPrice = product.variants[variant]!.oldPrice ? Number(product.variants[variant]!.oldPrice) : undefined;
     }
+
+    // Google Analytics 4 (GA4): track add_to_cart (no PII)
+    trackAddToCart({
+      item_id: String(product.id),
+      item_name: product.name,
+      item_category: product.category || (isTw ? "Teaware" : isGh ? "Gifting" : "Tea"),
+      item_variant: typeof variant === "string" ? variant : "100g",
+      price: itemPrice,
+      quantity,
+    });
 
     // Trigger Fly-To-Cart visual animation (product image arcs toward cart icon)
     if (typeof window !== "undefined") {
