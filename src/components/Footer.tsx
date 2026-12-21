@@ -221,7 +221,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://facebook.com"
+              href="https://www.facebook.com/share/18yrutQMxV/"
               target="_blank"
               rel="noopener noreferrer"
               className="leafly-footer-social-link"
@@ -234,7 +234,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="mailto:myleaflytea@gmail.com"
+              href="mailto:support@leaflytea.in"
               className="leafly-footer-social-link"
               aria-label="Email Leafly"
             >
@@ -242,7 +242,7 @@ export default function Footer() {
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m4 7 8 6 8-6" />
               </svg>
-              <span>myleaflytea@gmail.com</span>
+              <span>support@leaflytea.in</span>
             </a>
 
             <div className="leafly-footer-address">

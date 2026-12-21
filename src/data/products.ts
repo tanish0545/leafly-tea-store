@@ -412,10 +412,10 @@ export const products: Product[] = [
       "/assets/products/red-oolong-tea-label.webp",
     ],
     description:
-      "A layered Red Oolong tea crafted between green and black. Complex aromas, rounded amber texture, and a graceful finish reveal something new in every sip.",
+      "Darjeeling Red Oolong tea is a rare, heavily oxidized whole-leaf tea from the Himalayan foothills that bridges the gap between bright, floral oolongs and rich, full-bodied black teas.\n\nUnlike traditional Darjeelings—which are often lightly oxidized—red oolong undergoes a longer, carefully controlled oxidation process (typically around 70% to 85%). Many batches are harvested in the autumn or winter months, sometimes allowing the leaves to experience light frosts on the bush before plucking, which triggers a slow, natural fermentation.",
     productDetails: {
       intro:
-        "A layered Red Oolong tea bridging the delicacy of green tea and the depth of black tea. Complex aromas, rounded texture, and a graceful finish reveal something new in every sip.",
+        "Darjeeling Red Oolong tea is a rare, heavily oxidized whole-leaf tea from the Himalayan foothills that bridges the gap between bright, floral oolongs and rich, full-bodied black teas.\n\nUnlike traditional Darjeelings—which are often lightly oxidized—red oolong undergoes a longer, carefully controlled oxidation process (typically around 70% to 85%). Many batches are harvested in the autumn or winter months, sometimes allowing the leaves to experience light frosts on the bush before plucking, which triggers a slow, natural fermentation.",
       teaType: "Red Oolong Tea (Semi-Oxidised Whole Leaf)",
       ingredients: "100% Red Oolong Tea (Camellia sinensis)",
       flavorProfile:
@@ -467,10 +467,10 @@ export const products: Product[] = [
       "/assets/products/rosy-dew-angle.webp",
     ],
     description:
-      "An aromatic fusion of tender high-elevation green tea leaves and fragrant rose petals. Rosy Dew delivers a gentle floral sweetness with crisp vegetal clarity and soothing warmth in every cup.",
+      "Rosy Dew is a delicate, aromatic infusion that pairs crisp, high-elevation Darjeeling green tea leaves with whole, fragrant rose petals.\n\nDesigned to evoke the freshness of a misty morning in the Himalayan foothills, this blend balances the light, grassy brightness of whole-leaf green tea with the soft, natural sweetness of garden roses.",
     productDetails: {
       intro:
-        "An aromatic fusion of tender green tea leaves and fragrant rose petals. Rosy Dew brings gentle floral sweetness and crisp vegetal clarity to every cup.",
+        "Rosy Dew is a delicate, aromatic infusion that pairs crisp, high-elevation Darjeeling green tea leaves with whole, fragrant rose petals.\n\nDesigned to evoke the freshness of a misty morning in the Himalayan foothills, this blend balances the light, grassy brightness of whole-leaf green tea with the soft, natural sweetness of garden roses.",
       teaType: "Rose Green Tea (Floral Blend)",
       ingredients: "Green Tea (Camellia sinensis), Dried Rose Petals",
       flavorProfile:
@@ -490,7 +490,7 @@ export const products: Product[] = [
       content: "Rose Green Tea",
       fssai: "21526024001622",
       packedBy: "Bharat Standard, Navi Mumbai, Maharashtra 410206, India",
-      email: "myleaflytea@gmail.com",
+      email: "support@leaflytea.in",
       customerCare: "7021913843",
       website: "www.leaflytea.in",
     },
@@ -521,10 +521,10 @@ export const products: Product[] = [
       "/assets/products/blue-haze-angle.webp",
     ],
     description:
-      "A calming botanical infusion pairing artisanal orthodox green tea with dried lavender buds. Blue Haze offers a soothing herbal floral bouquet crafted for quiet moments.",
+      "Blue Haze tea is an aromatic, calming infusion that pairs the crisp, delicate character of high-grown Darjeeling green tea with the soothing floral notes of dried lavender buds and a bright, zesty lift of lemongrass.\n\nCombines the natural L-theanine in Darjeeling green tea and the calming properties of lavender with a gentle, low-caffeine lift—ideal for slow mornings, mid-afternoon resets, or unwinding early in the evening.",
     productDetails: {
       intro:
-        "A calming botanical infusion pairing orthodox green tea with dried lavender buds. Blue Haze offers a soothing herbal-floral bouquet crafted for relaxed, mindful breaks.",
+        "Blue Haze tea is an aromatic, calming infusion that pairs the crisp, delicate character of high-grown Darjeeling green tea with the soothing floral notes of dried lavender buds and a bright, zesty lift of lemongrass.\n\nCombines the natural L-theanine in Darjeeling green tea and the calming properties of lavender with a gentle, low-caffeine lift—ideal for slow mornings, mid-afternoon resets, or unwinding early in the evening.",
       teaType: "Lavender Green Tea (Botanical Blend)",
       ingredients: "Green Tea (Camellia sinensis), Dried Lavender Buds",
       flavorProfile:
@@ -544,7 +544,7 @@ export const products: Product[] = [
       content: "Lavender Green Tea",
       fssai: "21526024001622",
       packedBy: "Bharat Standard, Navi Mumbai, Maharashtra 410206, India",
-      email: "myleaflytea@gmail.com",
+      email: "support@leaflytea.in",
       customerCare: "7021913843",
       website: "www.leaflytea.in",
     },

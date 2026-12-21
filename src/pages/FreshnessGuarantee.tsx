@@ -145,7 +145,7 @@ export default function FreshnessGuarantee() {
               We want every cup of Leafly to be a restorative moment. If for any reason your tea arrives without its promised aroma, or if a pouch seal was compromised in transit:
             </p>
             <p>
-              Reach out to our concierge team at <a href="mailto:hello@leaflytea.in">hello@leaflytea.in</a> within 7 days of receiving your order. We will send you a replacement blend or provide full store credit without any return hassle.
+              Reach out to our concierge team at <a href="mailto:support@leaflytea.in">support@leaflytea.in</a> within 7 days of receiving your order. We will send you a replacement blend or provide full store credit without any return hassle.
             </p>
           </article>
 

@@ -27,13 +27,13 @@ const contactDetails = [
   {
     label: "CUSTOMER CARE",
     detail: "For questions about orders, products and delivery.",
-    value: "myleaflytea@gmail.com",
+    value: "support@leaflytea.in",
     type: "email",
   },
   {
     label: "EMAIL",
-    detail: "myleaflytea@gmail.com",
-    value: "myleaflytea@gmail.com",
+    detail: "support@leaflytea.in",
+    value: "support@leaflytea.in",
     type: "email",
   },
   {
@@ -176,13 +176,13 @@ export default function Contact() {
       } else {
         setSubmitError(
           res.error ||
-            "Unable to submit inquiry. Please check your internet connection or email us directly at myleaflytea@gmail.com."
+            "Unable to submit inquiry. Please check your internet connection or email us directly at support@leaflytea.in."
         );
       }
     } catch (err: unknown) {
       console.error("Error submitting contact form:", err);
       setSubmitError(
-        "Unable to submit inquiry. Please check your internet connection or email us directly at myleaflytea@gmail.com."
+        "Unable to submit inquiry. Please check your internet connection or email us directly at support@leaflytea.in."
       );
     } finally {
       setIsSubmitting(false);
@@ -342,11 +342,11 @@ export default function Contact() {
                   lineHeight: "1.5"
                 }}
               >
-                {submitError.includes("myleaflytea@gmail.com") ? (
+                {submitError.includes("support@leaflytea.in") ? (
                   <span>
                     Unable to submit inquiry. Please check your internet connection or email us directly at{" "}
-                    <a href="mailto:myleaflytea@gmail.com" style={{ color: "#b98428", fontWeight: 600, textDecoration: "underline" }}>
-                      myleaflytea@gmail.com
+                    <a href="mailto:support@leaflytea.in" style={{ color: "#b98428", fontWeight: 600, textDecoration: "underline" }}>
+                      support@leaflytea.in
                     </a>.
                   </span>
                 ) : (

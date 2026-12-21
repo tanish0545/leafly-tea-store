@@ -86,7 +86,7 @@ export default function ShippingPolicy() {
               Leafly ships directly to homes, studios, and offices across all states and Union Territories in India. We partner with India&apos;s leading logistics networks (Blue Dart, Delhivery, DTDC, and Express Air) to ensure timely, temperature-monitored delivery.
             </p>
             <p>
-              For international shipping inquiries, please connect with our concierge team at <a href="mailto:hello@leaflytea.in">hello@leaflytea.in</a> for custom phytosanitary clearance and global express rates.
+              For international shipping inquiries, please connect with our concierge team at <a href="mailto:support@leaflytea.in">support@leaflytea.in</a> for custom phytosanitary clearance and global express rates.
             </p>
           </article>
 
@@ -166,7 +166,7 @@ export default function ShippingPolicy() {
             </p>
             <ol>
               <li>Please take 2–3 clear photographs of the outer packaging and inner contents.</li>
-              <li>Email our support concierge at <a href="mailto:hello@leaflytea.in">hello@leaflytea.in</a> or message through our <Link to="/contact">Contact Page</Link> within 48 hours of delivery.</li>
+              <li>Email our support concierge at <a href="mailto:support@leaflytea.in">support@leaflytea.in</a> or message through our <Link to="/contact">Contact Page</Link> within 48 hours of delivery.</li>
               <li>We will issue a complimentary expedited replacement or 100% store credit immediately — with zero return friction.</li>
             </ol>
           </article>

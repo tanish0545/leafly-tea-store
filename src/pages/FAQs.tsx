@@ -72,7 +72,7 @@ const FAQ_DATA: FaqItem[] = [
     id: "order-3",
     category: "Orders & Tracking",
     question: "Can I cancel or modify my order after placing it?",
-    answer: "Because orders are prepared rapidly to ensure same-day or next-day dispatch, please email hello@leaflytea.in or message us through the Contact page within 2 hours of placement to request address changes or cancellations."
+    answer: "Because orders are prepared rapidly to ensure same-day or next-day dispatch, please email support@leaflytea.in or message us through the Contact page within 2 hours of placement to request address changes or cancellations."
   },
 
   // Shipping & Delivery
@@ -86,7 +86,7 @@ const FAQ_DATA: FaqItem[] = [
     id: "ship-2",
     category: "Shipping & Delivery",
     question: "Do you ship internationally outside India?",
-    answer: "Yes, we ship select collections internationally. For custom orders, phytosanitary requirements, and overseas shipping quotes, please reach out to hello@leaflytea.in."
+    answer: "Yes, we ship select collections internationally. For custom orders, phytosanitary requirements, and overseas shipping quotes, please reach out to support@leaflytea.in."
   },
 
   // Returns & Quality Policy
@@ -100,7 +100,7 @@ const FAQ_DATA: FaqItem[] = [
     id: "ret-2",
     category: "Returns & Quality Policy",
     question: "How do I report a damaged or defective teaware item?",
-    answer: "In the rare event that glassware or ceramics arrive damaged during transit, please take 2–3 photos of the box and product and email hello@leaflytea.in within 48 hours. We will send an expedited replacement right away."
+    answer: "In the rare event that glassware or ceramics arrive damaged during transit, please take 2–3 photos of the box and product and email support@leaflytea.in within 48 hours. We will send an expedited replacement right away."
   }
 ];
 

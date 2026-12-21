@@ -457,6 +457,16 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
             }
           }
 
+          const legacyDescriptions = new Set([
+            "An aromatic fusion of tender high-elevation green tea leaves and fragrant rose petals. Rosy Dew delivers a gentle floral sweetness with crisp vegetal clarity and soothing warmth in every cup.",
+            "A calming botanical infusion pairing artisanal orthodox green tea with dried lavender buds. Blue Haze offers an ethereal herbal floral bouquet designed to melt tension and center the mind.",
+          ]);
+          const rawDesc = typeof data.description === "string" ? data.description.trim() : "";
+          const resolvedDescription =
+            rawDesc && !legacyDescriptions.has(rawDesc)
+              ? data.description
+              : fallbackInitial?.description;
+
           const parsedProduct: Product = {
             ...data,
             id: parsedId,
@@ -479,7 +489,7 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
             removedAt,
             image: resolvedMainImage || fallbackInitial?.image || "",
             images: finalImages,
-            description: data.description || fallbackInitial?.description,
+            description: resolvedDescription,
             productDetails: data.productDetails || fallbackInitial?.productDetails,
             benefits,
             variants: variants as unknown as Product["variants"],
@@ -542,6 +552,7 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
                 prevP.isRemoved === nextP.isRemoved &&
                 prevP.image === nextP.image &&
                 (prevP.images?.length ?? 0) === (nextP.images?.length ?? 0) &&
+                prevP.description === nextP.description &&
                 Boolean(prevP.productDetails) === Boolean(nextP.productDetails)
               );
             });

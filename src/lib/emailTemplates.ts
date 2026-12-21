@@ -88,7 +88,7 @@ function baseEmailWrapper(title: string, contentHtml: string): string {
                 “Crafted with care, poured with intention.”
               </p>
               <p style="margin: 0 0 6px; color: ${LEAFLY_TEXT};">
-                Customer Support: <a href="mailto:myleaflytea@gmail.com" style="color: ${LEAFLY_GOLD}; font-weight: 600; text-decoration: none;">myleaflytea@gmail.com</a>
+                Customer Support: <a href="mailto:support@leaflytea.in" style="color: ${LEAFLY_GOLD}; font-weight: 600; text-decoration: none;">support@leaflytea.in</a>
               </p>
               <p style="margin: 0 0 6px; font-size: 11px; color: ${LEAFLY_MUTED};">
                 Leafly · Near Balaji Symphony, Panvel - 410206, Maharashtra, India
@@ -249,7 +249,7 @@ export function getGiftingConfirmationEmail(data: GiftingEmailData): { subject: 
     </ul>
 
     <p style="font-size: 14px; line-height: 1.6; color: ${LEAFLY_MUTED}; margin: 20px 0 0; border-top: 1px solid ${LEAFLY_BORDER}; padding-top: 16px;">
-      If you need immediate assistance or wish to add further specifications, feel free to reply to this email or reach out to us at <a href="mailto:myleaflytea@gmail.com">myleaflytea@gmail.com</a>.
+      If you need immediate assistance or wish to add further specifications, feel free to reply to this email or reach out to us at <a href="mailto:support@leaflytea.in">support@leaflytea.in</a>.
     </p>
   `;
 
@@ -682,7 +682,7 @@ export function getOrderConfirmationCustomerEmail(data: OrderEmailData): { subje
       <strong style="color: ${LEAFLY_GREEN}; font-size: 13px; display: block; margin-bottom: 6px;">Leafly Customer Concierge</strong>
       <p style="margin: 0; font-size: 12.5px; color: ${LEAFLY_MUTED}; line-height: 1.6;">
         Have a question about your order, harvest timing, or steeping rituals?<br/>
-        Email: <a href="mailto:myleaflytea@gmail.com" style="color: ${LEAFLY_GOLD}; font-weight: 600; text-decoration: none;">myleaflytea@gmail.com</a><br/>
+        Email: <a href="mailto:support@leaflytea.in" style="color: ${LEAFLY_GOLD}; font-weight: 600; text-decoration: none;">support@leaflytea.in</a><br/>
         Address: Leafly, Near Balaji Symphony, Panvel - 410206, Maharashtra, India
       </p>
     </div>
@@ -819,7 +819,7 @@ export function getOrderStatusCustomerEmail(data: OrderStatusEmailData): { subje
     <div style="margin: 24px 0 0; padding: 14px 18px; background-color: #fdfcf9; border: 1px solid ${LEAFLY_BORDER}; border-left: 3px solid ${LEAFLY_GOLD}; border-radius: 4px;">
       <strong style="color: ${LEAFLY_GREEN}; font-size: 13px; display: block; margin-bottom: 4px;">Need Assistance?</strong>
       <p style="margin: 0; font-size: 12px; color: ${LEAFLY_MUTED}; line-height: 1.6;">
-        Email: <a href="mailto:myleaflytea@gmail.com" style="color: ${LEAFLY_GOLD}; font-weight: 600; text-decoration: none;">myleaflytea@gmail.com</a><br/>
+        Email: <a href="mailto:support@leaflytea.in" style="color: ${LEAFLY_GOLD}; font-weight: 600; text-decoration: none;">support@leaflytea.in</a><br/>
         Address: Leafly, Near Balaji Symphony, Panvel - 410206, Maharashtra, India
       </p>
     </div>

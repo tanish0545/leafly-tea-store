@@ -38,7 +38,7 @@ export default async function handler(
       providedKey === process.env.ADMIN_KEY ||
       providedKey === process.env.ADMIN_EMAIL ||
       providedKey === process.env.ADMIN_NOTIFICATION_EMAIL ||
-      providedKey === "myleaflytea@gmail.com" ||
+      providedKey === "support@leaflytea.in" ||
       providedKey === "leaflydatabase@gmail.com"
     )) ||
     (isLocalhost && req.method === "GET");

@@ -39,7 +39,7 @@ export function generateOrganizationSchema() {
     "logo": `${SITE_URL}/leafly-site-icon.png`,
     "image": `${SITE_URL}/leafly-site-icon.png`,
     "description": "Curator of single-origin Indian teas, whole leaf Darjeeling harvests, artisan teaware, and mindful brewing rituals.",
-    "email": "myleaflytea@gmail.com",
+    "email": "support@leaflytea.in",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Near Balaji Symphony",
@@ -49,7 +49,8 @@ export function generateOrganizationSchema() {
       "addressCountry": "IN"
     },
     "sameAs": [
-      "https://www.instagram.com/leafly.greentea?igsi=MWI2dG5qenQyYjUxZA=="
+      "https://www.instagram.com/leafly.greentea?igsi=MWI2dG5qenQyYjUxZA==",
+      "https://www.facebook.com/share/18yrutQMxV/"
     ]
   };
 }

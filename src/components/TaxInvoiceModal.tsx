@@ -236,7 +236,7 @@ export default function TaxInvoiceModal({ order, isOpen, onClose }: TaxInvoiceMo
               <p>Near Balaji Symphony,</p>
               <p>Panvel - 410206,</p>
               <p>Maharashtra, India</p>
-              <p>myleaflytea@gmail.com</p>
+              <p>support@leaflytea.in</p>
             </div>
             <div className="invoice-party-col">
               <h4>BILLED TO / DELIVERED TO:</h4>

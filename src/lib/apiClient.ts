@@ -242,7 +242,7 @@ export const ApiService = {
       return {
         success: false,
         referenceId,
-        error: apiError instanceof Error ? apiError.message : "Unable to submit inquiry. Please check your internet connection or email us directly at myleaflytea@gmail.com.",
+        error: apiError instanceof Error ? apiError.message : "Unable to submit inquiry. Please check your internet connection or email us directly at support@leaflytea.in.",
       };
     }
   },

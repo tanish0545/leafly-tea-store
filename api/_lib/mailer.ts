@@ -62,14 +62,14 @@ export type VerifySmtpResult = {
   error?: string;
 };
 
-export const DEFAULT_CUSTOMER_SUPPORT_EMAIL = "myleaflytea@gmail.com";
+export const DEFAULT_CUSTOMER_SUPPORT_EMAIL = "support@leaflytea.in";
 export const DEFAULT_ADMIN_EMAIL = "leaflydatabase@gmail.com";
 export const LEAFLY_HEADQUARTERS_ADDRESS = "Leafly near Balaji Symphony, Panvel, Maharashtra - 410206";
 
 /**
  * Returns the verified recipient for internal company & admin notifications.
  * Strictly delivers to leaflydatabase@gmail.com.
- * Customer-facing communications use myleaflytea@gmail.com.
+ * Customer-facing communications use support@leaflytea.in.
  */
 export function getAdminEmail(): string {
   if (process.env.ADMIN_NOTIFICATION_EMAIL && process.env.ADMIN_NOTIFICATION_EMAIL.trim()) {

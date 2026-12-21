@@ -208,6 +208,7 @@
   font-family: Inter, Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.7;
+  white-space: pre-line;
 }
 
 /* STOCK STATUS */
@@ -1128,6 +1129,7 @@
   font-family: Inter, Arial, sans-serif;
   font-size: 15px;
   line-height: 1.7;
+  white-space: pre-line;
 }
 
 .pdp-details-grid {
