@@ -40,6 +40,37 @@ export type ProductVariant = {
   oldPrice?: number;
 };
 
+export type ProductNutritionRow = {
+  label: string;
+  value: string;
+};
+
+export type ProductBrewingStep = {
+  step: number;
+  title: string;
+  detail: string;
+};
+
+export type ProductDetails = {
+  intro: string;
+  teaType: string;
+  ingredients: string;
+  flavorProfile: string;
+  features: string[];
+  brewingSteps: ProductBrewingStep[];
+  itemCode?: string;
+  content?: string;
+  netQuantityLabel?: string;
+  labelBenefits?: string;
+  nutritionTitle?: string;
+  nutritionPer100g?: ProductNutritionRow[];
+  fssai?: string;
+  packedBy?: string;
+  customerCare?: string;
+  email?: string;
+  website?: string;
+};
+
 export type Product = {
   id: number | string;
   name: string;
@@ -63,6 +94,7 @@ export type Product = {
   stock?: number;
   inStock?: boolean;
   description?: string;
+  productDetails?: ProductDetails;
   benefits?: string[];
   disabledVariants?: string[];
   // Teaware & Gifting metadata
@@ -180,6 +212,21 @@ export function getProductSlug(product: { id?: number | string; name: string; sl
     .replace(/(^-|-$)/g, "");
 }
 
+const STANDARD_PACK_INFO = {
+  fssai: "21526024001622",
+  packedBy: "Bharat Standard, Navi Mumbai, Maharashtra 410206, India",
+  email: "bharat.standard123@gmail.com",
+  customerCare: "7021913843",
+  website: "www.leaflytea.in",
+};
+
+const LABEL_BREWING_STEPS: ProductBrewingStep[] = [
+  { step: 1, title: "Boil Water", detail: "Heat water to 85°C – 90°C." },
+  { step: 2, title: "Add Tea", detail: "Add 1 teaspoon of loose leaf tea." },
+  { step: 3, title: "Steep", detail: "Brew for 3–4 minutes." },
+  { step: 4, title: "Enjoy", detail: "Sip slowly & enjoy the tea." },
+];
+
 export const products: Product[] = [
   {
     id: 1,
@@ -203,7 +250,40 @@ export const products: Product[] = [
       "/assets/products/green-tea-angle.webp",
       "/assets/products/green-tea-lifestyle.webp",
       "/assets/products/green-tea-hero.webp",
+      "/assets/products/green-tea-label.webp",
     ],
+    description:
+      "Fresh, vibrant whole-leaf green tea (Camellia sinensis) with delicate vegetal notes and a clean, refreshing finish crafted for mindful everyday rituals.",
+    productDetails: {
+      intro:
+        "Fresh, vibrant whole-leaf green tea crafted for quiet mornings and mindful moments. Selected for clarity, purity, and a clean, refreshing cup.",
+      teaType: "Green Tea (Whole Leaf)",
+      ingredients: "100% Natural Green Tea (Camellia sinensis)",
+      flavorProfile:
+        "Delicate vegetal character with a light, bright liquor and a clean, smooth finish.",
+      features: [
+        "Whole-leaf green tea (Camellia sinensis)",
+        "Small-batch packed in airtight resealable pouches",
+        "No artificial flavourings, colours, or preservatives",
+        "Suitable for pure, unblended daily brewing",
+      ],
+      brewingSteps: LABEL_BREWING_STEPS,
+      itemCode: "GT",
+      content: "Green Tea",
+      netQuantityLabel: "50g (pack label reference)",
+      labelBenefits:
+        "Camellia sinensis known as high in antioxidant improves blood sugar control, support in fat loss, boost metabolism. The mix of caffeine and the amino acid L-theanine sharpens focus and boost alertness.",
+      nutritionTitle: "Green Tea Nutritional Information (per 100g)",
+      nutritionPer100g: [
+        { label: "Sodium as Na", value: "1.74 mg" },
+        { label: "Energy", value: "355.66 Kcal" },
+        { label: "Total Sugars", value: "<0.5 g" },
+        { label: "Carbohydrates", value: "62.24 g" },
+        { label: "Protein", value: "24.20 g" },
+        { label: "Total Fat", value: "1.10 g" },
+      ],
+      ...STANDARD_PACK_INFO,
+    },
     reviewCount: 0,
   },
   {
@@ -224,10 +304,44 @@ export const products: Product[] = [
     image: "/leafly-white-tea.webp",
     images: [
       "/leafly-white-tea.webp",
+      "/assets/products/chamomile-black-tea-split.webp",
       "/assets/products/white-tea-angle.webp",
       "/assets/products/white-tea-lifestyle.webp",
       "/assets/products/white-tea-hero.webp",
+      "/assets/products/black-tea-label.webp",
     ],
+    description:
+      "Golden Dusk (Chamomile & Black Tea) combines the warmth of whole-leaf black tea with the gentle, soothing fragrance of chamomile flowers for a comforting cup.",
+    productDetails: {
+      intro:
+        "Golden Dusk brings together the warmth of whole-leaf black tea and the gentle, soothing fragrance of chamomile flowers. A comforting Chamomile & Black Tea blend crafted for calm, unhurried evenings.",
+      teaType: "Black Tea Blend (Chamomile & Black Tea)",
+      ingredients: "Black Tea (Camellia sinensis), Whole Chamomile Flowers",
+      flavorProfile:
+        "Warm, smooth amber liquor balancing full-bodied black tea depth with soft, floral chamomile aroma.",
+      features: [
+        "Whole-leaf black tea paired with visible chamomile blossoms",
+        "Traditionally fired, handpicked leaves",
+        "Packed in airtight resealable pouch to preserve aroma",
+        "No artificial flavourings or preservatives",
+      ],
+      brewingSteps: LABEL_BREWING_STEPS,
+      itemCode: "BT",
+      content: "Black Tea",
+      netQuantityLabel: "50g (base pack label reference)",
+      labelBenefits:
+        "Camellia sinensis known as high in antioxidant, Flavonoids and Polyphenols help reduce risk factors for heart disease, including high blood pressure, high cholesterol and stroke. Good for gut and oral health. It provides energy and focus.",
+      nutritionTitle: "Black Tea Nutritional Information (per 100g, base tea label)",
+      nutritionPer100g: [
+        { label: "Protein", value: "23.87 g" },
+        { label: "Fat", value: "BLQ(0.5)" },
+        { label: "Carbohydrate", value: "64.77 g" },
+        { label: "Energy", value: "354.56 Kcal" },
+        { label: "Sugar", value: "BLQ(0.5)" },
+        { label: "Sodium", value: "1.57 mg/kg" },
+      ],
+      ...STANDARD_PACK_INFO,
+    },
     reviewCount: 0,
   },
   {
@@ -253,6 +367,25 @@ export const products: Product[] = [
       "/assets/products/black-tea-lifestyle.webp",
       "/assets/products/black-tea-hero.webp",
     ],
+    description:
+      "Rich, expressive traditionally fired whole leaves selected for depth and balance. A full-bodied cup with warmth, character, and a lingering finish.",
+    productDetails: {
+      intro:
+        "Rich, expressive whole-leaf tea selected for depth and balance. Traditionally fired for a full-bodied cup with warmth, character, and a lingering finish.",
+      teaType: "Oolong Black Tea (Whole Leaf)",
+      ingredients: "100% Oolong Black Tea (Camellia sinensis)",
+      flavorProfile:
+        "Deep, complex, and full-bodied with toasted warmth and a smooth, lingering finish.",
+      features: [
+        "Traditionally fired whole-leaf tea",
+        "Rich, balanced depth suited for slow sipping",
+        "Packed in airtight resealable pouch for lasting freshness",
+        "No artificial flavourings or preservatives",
+      ],
+      brewingSteps: LABEL_BREWING_STEPS,
+      netQuantityLabel: "50g (pouch label)",
+      ...STANDARD_PACK_INFO,
+    },
     reviewCount: 0,
   },
   {
@@ -276,7 +409,39 @@ export const products: Product[] = [
       "/assets/products/oolong-tea-angle.webp",
       "/assets/products/oolong-tea-lifestyle.webp",
       "/assets/products/oolong-tea-hero.webp",
+      "/assets/products/red-oolong-tea-label.webp",
     ],
+    description:
+      "A layered Red Oolong tea crafted between green and black. Complex aromas, rounded amber texture, and a graceful finish reveal something new in every sip.",
+    productDetails: {
+      intro:
+        "A layered Red Oolong tea bridging the delicacy of green tea and the depth of black tea. Complex aromas, rounded texture, and a graceful finish reveal something new in every sip.",
+      teaType: "Red Oolong Tea (Semi-Oxidised Whole Leaf)",
+      ingredients: "100% Red Oolong Tea (Camellia sinensis)",
+      flavorProfile:
+        "Smooth amber cup with layered aroma, rounded mouthfeel, and a clean, refined finish.",
+      features: [
+        "Semi-oxidised whole-leaf Red Oolong (Camellia sinensis)",
+        "Complex character suited for multiple steepings",
+        "Packed in airtight resealable pouch to retain aroma",
+        "No artificial flavourings or preservatives",
+      ],
+      brewingSteps: LABEL_BREWING_STEPS,
+      itemCode: "OT",
+      content: "Red Oolong Tea",
+      labelBenefits:
+        "Camellia sinensis known to be rich in antioxidants, It helps regulate glucose spikes & supports insulin for Type 2 diabetes, Boosts metabolism & supports weight management, It promotes healthy circulation, Supports skin clarity from within, Contains natural L-theanine & caffeine for steady focus without jitters, and is good for heart health.",
+      nutritionTitle: "Red Oolong Tea Nutritional Information (per 100g)",
+      nutritionPer100g: [
+        { label: "Energy", value: "365.43 Kcal" },
+        { label: "Carbohydrates", value: "68.38 gm" },
+        { label: "Moisture", value: "5.37 gm" },
+        { label: "Ash", value: "5.88 gm" },
+        { label: "Total Fat", value: "2.08 gm" },
+        { label: "Protein", value: "18.28 gm" },
+      ],
+      ...STANDARD_PACK_INFO,
+    },
     reviewCount: 0,
   },
   {
@@ -301,7 +466,34 @@ export const products: Product[] = [
       "/leafly-rosy-dew.webp",
       "/assets/products/rosy-dew-angle.webp",
     ],
-    description: "An aromatic fusion of tender high-elevation green tea leaves and fragrant rose petals. Rosy Dew delivers a gentle floral sweetness with crisp vegetal clarity and soothing warmth in every cup.",
+    description:
+      "An aromatic fusion of tender high-elevation green tea leaves and fragrant rose petals. Rosy Dew delivers a gentle floral sweetness with crisp vegetal clarity and soothing warmth in every cup.",
+    productDetails: {
+      intro:
+        "An aromatic fusion of tender green tea leaves and fragrant rose petals. Rosy Dew brings gentle floral sweetness and crisp vegetal clarity to every cup.",
+      teaType: "Rose Green Tea (Floral Blend)",
+      ingredients: "Green Tea (Camellia sinensis), Dried Rose Petals",
+      flavorProfile:
+        "Light, floral aroma with soft rose notes balanced over clean, refreshing green tea.",
+      features: [
+        "Whole green tea leaves blended with visible rose petals",
+        "1 small teaspoon per 150ml cup (per pouch label)",
+        "Packed in airtight resealable pouch to protect delicate petals",
+        "No artificial flavourings or preservatives",
+      ],
+      brewingSteps: [
+        { step: 1, title: "Heat Water", detail: "Heat fresh water to around 80°C – 85°C." },
+        { step: 2, title: "Add Tea", detail: "Use 1 small teaspoon for 1 cup (150ml)." },
+        { step: 3, title: "Steep", detail: "Steep gently for 2–3 minutes." },
+        { step: 4, title: "Enjoy", detail: "Strain, sip slowly & enjoy the floral cup." },
+      ],
+      content: "Rose Green Tea",
+      fssai: "21526024001622",
+      packedBy: "Bharat Standard, Navi Mumbai, Maharashtra 410206, India",
+      email: "myleaflytea@gmail.com",
+      customerCare: "7021913843",
+      website: "www.leaflytea.in",
+    },
     reviewCount: 0,
     stock: 10,
     inStock: true,
@@ -328,10 +520,105 @@ export const products: Product[] = [
       "/leafly-blue-haze.webp",
       "/assets/products/blue-haze-angle.webp",
     ],
-    description: "A calming botanical infusion pairing artisanal orthodox green tea with dried French lavender buds. Blue Haze offers an ethereal herbal floral bouquet designed to melt tension and center the mind.",
+    description:
+      "A calming botanical infusion pairing artisanal orthodox green tea with dried lavender buds. Blue Haze offers a soothing herbal floral bouquet crafted for quiet moments.",
+    productDetails: {
+      intro:
+        "A calming botanical infusion pairing orthodox green tea with dried lavender buds. Blue Haze offers a soothing herbal-floral bouquet crafted for relaxed, mindful breaks.",
+      teaType: "Lavender Green Tea (Botanical Blend)",
+      ingredients: "Green Tea (Camellia sinensis), Dried Lavender Buds",
+      flavorProfile:
+        "Soft lavender fragrance with crisp herbal clarity and a gentle, smooth green tea finish.",
+      features: [
+        "Whole green tea leaves blended with dried lavender botanicals",
+        "1 small teaspoon per 150ml cup (per pouch label)",
+        "Packed in airtight resealable pouch to preserve volatile aroma",
+        "No artificial flavourings or preservatives",
+      ],
+      brewingSteps: [
+        { step: 1, title: "Heat Water", detail: "Heat fresh water to around 80°C – 85°C." },
+        { step: 2, title: "Add Tea", detail: "Use 1 small teaspoon for 1 cup (150ml)." },
+        { step: 3, title: "Steep", detail: "Steep gently for 2–3 minutes." },
+        { step: 4, title: "Enjoy", detail: "Strain, sip slowly & enjoy the soothing cup." },
+      ],
+      content: "Lavender Green Tea",
+      fssai: "21526024001622",
+      packedBy: "Bharat Standard, Navi Mumbai, Maharashtra 410206, India",
+      email: "myleaflytea@gmail.com",
+      customerCare: "7021913843",
+      website: "www.leaflytea.in",
+    },
     reviewCount: 0,
     stock: 10,
     inStock: true,
+  },
+  {
+    id: 7,
+    name: "Lemongrass & Green Tea",
+    slug: "lemongrass-green-tea",
+    category: "Green Tea",
+    origin: "Darjeeling",
+    weight: "50g",
+    price: 0,
+    badge: "Coming Soon",
+    image: "/assets/products/lemongrass-green-tea-split.webp",
+    images: ["/assets/products/lemongrass-green-tea-split.webp"],
+    description:
+      "A bright botanical blend pairing whole-leaf green tea with cut lemongrass stalks. Clean, crisp, and lightly citrusy — crafted for refreshing everyday brewing.",
+    productDetails: {
+      intro:
+        "A bright botanical blend pairing whole-leaf green tea with cut lemongrass stalks. Crafted as a crisp, refreshing cup for morning and afternoon tea rituals.",
+      teaType: "Green Tea Blend (Lemongrass & Green Tea)",
+      ingredients: "Green Tea (Camellia sinensis), Dried Lemongrass",
+      flavorProfile:
+        "Clean, light golden liquor with fresh vegetal green tea notes lifted by a natural citrusy lemongrass aroma.",
+      features: [
+        "Visible rolled green tea leaves blended with dried lemongrass pieces",
+        "Brewed liquor shows a clear pale-gold tone",
+        "No artificial flavourings or preservatives",
+      ],
+      brewingSteps: LABEL_BREWING_STEPS,
+      content: "Lemongrass & Green Tea",
+      website: "www.leaflytea.in",
+    },
+    reviewCount: 0,
+    stock: 0,
+    inStock: true,
+    isActive: false,
+  },
+  {
+    id: 8,
+    name: "Chamomile Green Tea",
+    slug: "chamomile-green-tea",
+    category: "Green Tea",
+    origin: "Darjeeling",
+    weight: "50g",
+    price: 0,
+    badge: "Coming Soon",
+    image: "/assets/products/chamomile-green-tea-split.webp",
+    images: ["/assets/products/chamomile-green-tea-split.webp"],
+    description:
+      "A gentle floral green tea combining whole green tea leaves with dried chamomile flowers. Smooth, mellow, and aromatic with a soft golden cup.",
+    productDetails: {
+      intro:
+        "A gentle floral green tea combining whole-leaf green tea with whole dried chamomile blossoms. Crafted for calm, soothing everyday tea moments.",
+      teaType: "Green Tea Blend (Chamomile Green Tea)",
+      ingredients: "Green Tea (Camellia sinensis), Dried Chamomile Flowers",
+      flavorProfile:
+        "Smooth pale-gold cup balancing delicate green tea clarity with soft, mellow floral chamomile notes.",
+      features: [
+        "Visible whole green tea leaves blended with dried chamomile blossoms",
+        "Delicate golden liquor with natural floral aroma",
+        "No artificial flavourings or preservatives",
+      ],
+      brewingSteps: LABEL_BREWING_STEPS,
+      content: "Chamomile Green Tea",
+      website: "www.leaflytea.in",
+    },
+    reviewCount: 0,
+    stock: 0,
+    inStock: true,
+    isActive: false,
   },
 
   // ==========================================

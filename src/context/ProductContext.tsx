@@ -90,7 +90,6 @@ export function resolveProductImage(rawImage: unknown, fallbackImage?: string): 
     img === "/favicon.png" ||
     img === "/favicon.ico" ||
     img.startsWith("/assets/products/") ||
-    img.startsWith("/assets/tea-maker/") ||
     img.startsWith("/royal-flush") ||
     img.startsWith("/morning-tranquility");
 
@@ -321,7 +320,7 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
             resolvedImages = [giftImage5];
           }
 
-          const finalImages =
+          const finalImagesBase =
             resolvedImages.length > 0
               ? resolvedImages
               : fallbackInitial?.images && fallbackInitial.images.length > 0
@@ -331,6 +330,25 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
               : fallbackInitial?.image
               ? [fallbackInitial.image]
               : [];
+
+          // Preserve client-supplied official split photos and pack-label graphics
+          // from initialProducts even when Firestore holds older image arrays.
+          const mergedImages = [...finalImagesBase];
+          if (fallbackInitial?.images && fallbackInitial.images.length > 0) {
+            for (const fImg of fallbackInitial.images) {
+              if (
+                (fImg.includes("-label.webp") || fImg.includes("-split.webp")) &&
+                !mergedImages.includes(fImg)
+              ) {
+                if (fImg.includes("-split.webp") && mergedImages.length >= 1) {
+                  mergedImages.splice(1, 0, fImg);
+                } else {
+                  mergedImages.push(fImg);
+                }
+              }
+            }
+          }
+          const finalImages = mergedImages;
           const benefits =
             Array.isArray(data.benefits)
               ? data.benefits
@@ -420,7 +438,7 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
             }
           }
 
-          if (isTea) {
+          if (isTea && isActive) {
             if (!variants["25g"] && !disabledVariants.includes("25g")) {
               if (fallbackInitial?.variants?.["25g"]) {
                 variants["25g"] = { ...fallbackInitial.variants["25g"] };
@@ -461,6 +479,8 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
             removedAt,
             image: resolvedMainImage || fallbackInitial?.image || "",
             images: finalImages,
+            description: data.description || fallbackInitial?.description,
+            productDetails: data.productDetails || fallbackInitial?.productDetails,
             benefits,
             variants: variants as unknown as Product["variants"],
             disabledVariants,
@@ -520,7 +540,9 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
                 prevP.inStock === nextP.inStock &&
                 prevP.isActive === nextP.isActive &&
                 prevP.isRemoved === nextP.isRemoved &&
-                prevP.image === nextP.image
+                prevP.image === nextP.image &&
+                (prevP.images?.length ?? 0) === (nextP.images?.length ?? 0) &&
+                Boolean(prevP.productDetails) === Boolean(nextP.productDetails)
               );
             });
             if (isIdentical) return prev;

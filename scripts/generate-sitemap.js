@@ -90,7 +90,6 @@ function generateSitemap() {
     { path: "/", priority: "1.0", changefreq: "weekly" },
     { path: "/shop", priority: "0.9", changefreq: "daily" },
     { path: "/tea-collections", priority: "0.9", changefreq: "weekly" },
-    { path: "/tea-maker", priority: "0.8", changefreq: "monthly" },
     { path: "/teaware", priority: "0.8", changefreq: "weekly" },
     { path: "/gifting", priority: "0.8", changefreq: "weekly" },
     { path: "/journal", priority: "0.8", changefreq: "weekly" },

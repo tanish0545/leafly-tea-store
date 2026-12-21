@@ -583,7 +583,6 @@ export default function Journal() {
               }}>
                 <strong style={{ color: "#0b2b1e", display: "block", marginBottom: "8px" }}>Explore Leafly Teas &amp; Guides:</strong>
                 <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-                  <Link to="/tea-maker" style={{ color: "#0b2b1e", textDecoration: "underline" }}>Interactive Steeping Guide →</Link>
                   <Link to="/collections/green-tea" style={{ color: "#0b2b1e", textDecoration: "underline" }}>Single-Origin Green Teas →</Link>
                   <Link to="/collections/black-tea" style={{ color: "#0b2b1e", textDecoration: "underline" }}>Bold Darjeeling Black Teas →</Link>
                   <Link to="/shop" style={{ color: "#0b2b1e", textDecoration: "underline" }}>Browse All Teas →</Link>

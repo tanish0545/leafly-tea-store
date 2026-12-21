@@ -48,6 +48,18 @@
   cursor: crosshair;
 }
 
+.gallery-main-img.contain {
+  object-fit: contain;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.gallery-thumb-img.contain {
+  object-fit: contain;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
 /* BADGE */
 .gallery-badge {
   position: absolute;

@@ -1077,3 +1077,275 @@
   padding: 2px 8px;
   border-radius: 12px;
 }
+
+
+/* ============================================================
+   CONSISTENT TEA PROFILE & SPECIFICATIONS SECTION
+   ============================================================ */
+
+.pdp-details-section {
+  max-width: 1300px;
+  margin: 0 auto 48px;
+  padding: 0 clamp(20px, 5vw, 80px);
+  box-sizing: border-box;
+}
+
+.pdp-details-container {
+  background: #faf7f0;
+  border: 1px solid rgba(201, 162, 75, 0.28);
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: 0 10px 30px rgba(11, 43, 30, 0.04);
+}
+
+.pdp-details-header {
+  max-width: 780px;
+  margin-bottom: 28px;
+}
+
+.pdp-details-eyebrow {
+  margin: 0 0 8px;
+  color: #8c6b27;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.pdp-details-title {
+  margin: 0 0 12px;
+  color: #0b2b1e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.pdp-details-intro {
+  margin: 0;
+  color: rgba(11, 43, 30, 0.78);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.pdp-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.pdp-details-card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 43, 30, 0.08);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.pdp-details-card--wide {
+  grid-column: 1 / -1;
+}
+
+.pdp-details-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #8c6b27;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.pdp-details-value {
+  margin: 0;
+  color: #0b2b1e;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.pdp-details-block {
+  margin-bottom: 28px;
+}
+
+.pdp-details-subheading {
+  margin: 0 0 14px;
+  color: #0b2b1e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.pdp-details-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.pdp-details-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(11, 43, 30, 0.82);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pdp-details-bullet {
+  color: #c9a24b;
+  font-size: 12px;
+  line-height: 1.8;
+  flex-shrink: 0;
+}
+
+.pdp-brew-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pdp-brew-step {
+  background: #ffffff;
+  border: 1px solid rgba(11, 43, 30, 0.08);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdp-brew-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0b2b1e;
+  color: #e6c677;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pdp-brew-step strong {
+  color: #0b2b1e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pdp-brew-step p {
+  margin: 0;
+  color: rgba(11, 43, 30, 0.72);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pdp-details-label-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.pdp-details-info-panel {
+  background: #ffffff;
+  border: 1px solid rgba(11, 43, 30, 0.08);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.pdp-details-note-text {
+  margin: 0;
+  color: rgba(11, 43, 30, 0.8);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.pdp-nutrition-table-wrap {
+  overflow-x: auto;
+}
+
+.pdp-nutrition-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13.5px;
+}
+
+.pdp-nutrition-table th,
+.pdp-nutrition-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(11, 43, 30, 0.1);
+  text-align: left;
+  color: #0b2b1e;
+}
+
+.pdp-nutrition-table th {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8c6b27;
+  font-weight: 700;
+  background: rgba(201, 162, 75, 0.08);
+}
+
+.pdp-nutrition-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pdp-details-pack-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 18px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 162, 75, 0.25);
+}
+
+.pdp-details-pack-meta span {
+  display: block;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(11, 43, 30, 0.55);
+  margin-bottom: 3px;
+}
+
+.pdp-details-pack-meta strong {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0b2b1e;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+@media (max-width: 900px) {
+  .pdp-brew-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pdp-details-label-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pdp-details-grid,
+  .pdp-details-features,
+  .pdp-brew-steps {
+    grid-template-columns: 1fr;
+  }
+}

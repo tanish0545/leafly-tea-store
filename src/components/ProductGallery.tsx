@@ -123,12 +123,22 @@ export default function ProductGallery({
   };
 
   const activeImage = galleryImages[activeIndex] || galleryImages[0];
+  const isLabelImage = (url: string) => url.includes("-label.webp");
+  const isSplitImage = (url: string) => url.includes("-split.webp");
+  const isContainImage = (url: string) => isLabelImage(url) || isSplitImage(url);
+  const getStageBg = (url: string) => {
+    if (isSplitImage(url)) return "#ffffff";
+    if (url.includes("red-oolong-tea-label")) return "#2a0808";
+    if (isLabelImage(url)) return "#042514";
+    return undefined;
+  };
 
   return (
     <div className="product-gallery-container">
       {/* MAIN LARGE IMAGE STAGE */}
       <div
-        className="gallery-main-stage"
+        className={`gallery-main-stage ${isContainImage(activeImage) ? "is-contain" : ""}`}
+        style={getStageBg(activeImage) ? { background: getStageBg(activeImage) } : undefined}
         onMouseEnter={() => setIsZooming(true)}
         onMouseLeave={() => setIsZooming(false)}
         onMouseMove={handleMouseMove}
@@ -150,7 +160,7 @@ export default function ProductGallery({
             key={activeImage}
             src={activeImage}
             alt={`${productName} - View ${activeIndex + 1}`}
-            className={`gallery-main-img ${isZooming ? "zoomed" : ""}`}
+            className={`gallery-main-img ${isZooming ? "zoomed" : ""} ${isContainImage(activeImage) ? "contain" : ""}`}
             style={
               isZooming
                 ? {
@@ -262,7 +272,8 @@ export default function ProductGallery({
                 <img
                   src={imgUrl}
                   alt={`${productName} thumbnail ${idx + 1}`}
-                  className="gallery-thumb-img"
+                  className={`gallery-thumb-img ${isContainImage(imgUrl) ? "contain" : ""}`}
+                  style={getStageBg(imgUrl) ? { background: getStageBg(imgUrl) } : undefined}
                   loading="lazy"
                   decoding="async"
                   width={120}

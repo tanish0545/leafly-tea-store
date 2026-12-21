@@ -8,7 +8,6 @@ const ALLOWED_PAGE_PREFIXES = [
   "/why-leafly",
   "/tea-collections",
   "/collections",
-  "/tea-maker",
   "/journal",
   "/gifting",
   "/teaware",

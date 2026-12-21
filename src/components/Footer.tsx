@@ -14,11 +14,12 @@ const shopLinks = [
   { label: "Red Oolong Tea", href: "/shop/red-oolong-tea" },
   { label: "Rosy Dew Rose Green Tea", href: "/shop/rosy-dew" },
   { label: "Blue Haze Lavender Green Tea", href: "/shop/blue-haze" },
+  { label: "Lemongrass & Green Tea", href: "/shop/lemongrass-green-tea" },
+  { label: "Chamomile Green Tea", href: "/shop/chamomile-green-tea" },
 ];
 
 const exploreLinks = [
   { label: "Tea Collections", href: "/tea-collections" },
-  { label: "Tea Maker", href: "/tea-maker" },
   { label: "Gifting", href: "/gifting" },
   { label: "Why Leafly", href: "/why-leafly" },
   { label: "Journal", href: "/journal" },

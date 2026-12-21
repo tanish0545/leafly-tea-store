@@ -135,7 +135,9 @@ export default function ProductDetail() {
                 (identifier === "white-tea" ||
                   identifier === "silver-tips-white-tea" ||
                   identifier === "golden-dusk-black-tea" ||
-                  identifier === "golden-dusk-black-tea-chamomile")) ||
+                  identifier === "golden-dusk-black-tea-chamomile" ||
+                  identifier === "chamomile-black-tea" ||
+                  identifier === "chamomile-and-black-tea")) ||
                 (String(p.id) === "5" &&
                   (identifier === "rosy-dew" ||
                     identifier === "rosy-dew-rose-green-tea" ||
@@ -143,7 +145,13 @@ export default function ProductDetail() {
                 (String(p.id) === "6" &&
                   (identifier === "blue-haze" ||
                     identifier === "blue-haze-lavender-green-tea" ||
-                    identifier === "lavender-green-tea")))
+                    identifier === "lavender-green-tea")) ||
+                (String(p.id) === "7" &&
+                  (identifier === "lemongrass-green-tea" ||
+                    identifier === "lemongrass-and-green-tea")) ||
+                (String(p.id) === "8" &&
+                  (identifier === "chamomile-green-tea" ||
+                    identifier === "chamomile-and-green-tea")))
         ) ||
         (teawareItem
           ? {
@@ -732,7 +740,7 @@ export default function ProductDetail() {
           </div>
 
           {/* QUANTITY / WEIGHT VARIANT SELECTOR (TEA ONLY) */}
-          {!isTeaware && !isHamper && availableVariants.length > 0 && (
+          {!isTeaware && !isHamper && Boolean(product.variants && Object.keys(product.variants).length > 0) && availableVariants.length > 0 && (
             <div className="pdp-variant-section">
               <span className="pdp-variant-title">SELECT WEIGHT / VARIANT</span>
               <div
@@ -850,47 +858,57 @@ export default function ProductDetail() {
 
           {/* PRICE */}
           <div className="pdp-price-row">
-            <span className="pdp-price">
-              ₹{(currentPrice * quantity).toLocaleString("en-IN")}
-            </span>
-            {currentOldPrice && currentOldPrice > currentPrice && (
-              <del className="pdp-old-price">
-                ₹{(currentOldPrice * quantity).toLocaleString("en-IN")}
-              </del>
-            )}
-            {savings && <span className="pdp-savings">{savings}% OFF</span>}
-            {quantity > 1 && (
-              <span className="pdp-unit-price-hint" style={{ fontSize: "12px", color: "rgba(11,43,30,0.6)", marginLeft: "6px" }}>
-                (₹{currentPrice.toLocaleString("en-IN")} × {quantity})
+            {isDeactivated && currentPrice <= 0 ? (
+              <span className="pdp-price" style={{ fontSize: "24px", color: "#87621c" }}>
+                Coming Soon — Pricing TBA
               </span>
+            ) : (
+              <>
+                <span className="pdp-price">
+                  ₹{(currentPrice * quantity).toLocaleString("en-IN")}
+                </span>
+                {currentOldPrice && currentOldPrice > currentPrice && (
+                  <del className="pdp-old-price">
+                    ₹{(currentOldPrice * quantity).toLocaleString("en-IN")}
+                  </del>
+                )}
+                {savings && <span className="pdp-savings">{savings}% OFF</span>}
+                {quantity > 1 && (
+                  <span className="pdp-unit-price-hint" style={{ fontSize: "12px", color: "rgba(11,43,30,0.6)", marginLeft: "6px" }}>
+                    (₹{currentPrice.toLocaleString("en-IN")} × {quantity})
+                  </span>
+                )}
+              </>
             )}
           </div>
 
           {/* QUANTITY COUNTER */}
-          <div className="pdp-qty-row">
-            <span className="pdp-qty-label">QUANTITY</span>
-            <div className="pdp-qty-selector">
-              <button
-                type="button"
-                className="pdp-qty-btn"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                disabled={quantity <= 1 || !inStock || isDeactivated}
-                aria-label="Decrease quantity"
-              >
-                −
-              </button>
-              <span className="pdp-qty-val">{quantity}</span>
-              <button
-                type="button"
-                className="pdp-qty-btn"
-                onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-                disabled={quantity >= 10 || !inStock || isDeactivated}
-                aria-label="Increase quantity"
-              >
-                +
-              </button>
+          {!(isDeactivated && currentPrice <= 0) && (
+            <div className="pdp-qty-row">
+              <span className="pdp-qty-label">QUANTITY</span>
+              <div className="pdp-qty-selector">
+                <button
+                  type="button"
+                  className="pdp-qty-btn"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  disabled={quantity <= 1 || !inStock || isDeactivated}
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+                <span className="pdp-qty-val">{quantity}</span>
+                <button
+                  type="button"
+                  className="pdp-qty-btn"
+                  onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+                  disabled={quantity >= 10 || !inStock || isDeactivated}
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* ACTIONS */}
           <div className="pdp-actions">
@@ -973,6 +991,152 @@ export default function ProductDetail() {
           </div>
         </div>
       </div>
+
+      {/* 3. CONSISTENT TEA PROFILE & SPECIFICATIONS */}
+      {!isTeaware && !isHamper && product.productDetails && (
+        <section className="pdp-details-section" aria-label="Product Description and Specifications">
+          <div className="pdp-details-container">
+            <header className="pdp-details-header">
+              <p className="pdp-details-eyebrow">TEA PROFILE &amp; SPECIFICATIONS</p>
+              <h2 className="pdp-details-title">{product.name}</h2>
+              <p className="pdp-details-intro">{product.productDetails.intro}</p>
+            </header>
+
+            <div className="pdp-details-grid">
+              <div className="pdp-details-card">
+                <span className="pdp-details-label">TEA TYPE</span>
+                <p className="pdp-details-value">{product.productDetails.teaType}</p>
+              </div>
+              <div className="pdp-details-card">
+                <span className="pdp-details-label">INGREDIENTS</span>
+                <p className="pdp-details-value">{product.productDetails.ingredients}</p>
+              </div>
+              <div className="pdp-details-card pdp-details-card--wide">
+                <span className="pdp-details-label">TASTE &amp; FLAVOUR PROFILE</span>
+                <p className="pdp-details-value">{product.productDetails.flavorProfile}</p>
+              </div>
+            </div>
+
+            {product.productDetails.features.length > 0 && (
+              <div className="pdp-details-block">
+                <h3 className="pdp-details-subheading">Key Product Features</h3>
+                <ul className="pdp-details-features">
+                  {product.productDetails.features.map((feat, idx) => (
+                    <li key={idx}>
+                      <span className="pdp-details-bullet" aria-hidden="true">◈</span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {product.productDetails.brewingSteps.length > 0 && (
+              <div className="pdp-details-block">
+                <h3 className="pdp-details-subheading">How to Prepare a Perfect Cup</h3>
+                <div className="pdp-brew-steps">
+                  {product.productDetails.brewingSteps.map((st) => (
+                    <div key={st.step} className="pdp-brew-step">
+                      <span className="pdp-brew-step-num">{st.step}</span>
+                      <strong>{st.title}</strong>
+                      <p>{st.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(product.productDetails.labelBenefits ||
+              (product.productDetails.nutritionPer100g && product.productDetails.nutritionPer100g.length > 0)) && (
+              <div className="pdp-details-label-grid">
+                {product.productDetails.labelBenefits && (
+                  <div className="pdp-details-info-panel">
+                    <h3 className="pdp-details-subheading">Benefits (as stated on pack label)</h3>
+                    <p className="pdp-details-note-text">{product.productDetails.labelBenefits}</p>
+                  </div>
+                )}
+
+                {product.productDetails.nutritionPer100g && product.productDetails.nutritionPer100g.length > 0 && (
+                  <div className="pdp-details-info-panel">
+                    <h3 className="pdp-details-subheading">
+                      {product.productDetails.nutritionTitle || "Nutritional Information (per 100g)"}
+                    </h3>
+                    <div className="pdp-nutrition-table-wrap">
+                      <table className="pdp-nutrition-table">
+                        <thead>
+                          <tr>
+                            <th>Component</th>
+                            <th>Result per 100g</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {product.productDetails.nutritionPer100g.map((row) => (
+                            <tr key={row.label}>
+                              <td>{row.label}</td>
+                              <td>{row.value}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="pdp-details-pack-meta">
+              {product.productDetails.itemCode && (
+                <div>
+                  <span>Item Code</span>
+                  <strong>{product.productDetails.itemCode}</strong>
+                </div>
+              )}
+              {product.productDetails.content && (
+                <div>
+                  <span>Content</span>
+                  <strong>{product.productDetails.content}</strong>
+                </div>
+              )}
+              {product.productDetails.netQuantityLabel && (
+                <div>
+                  <span>Net Quantity</span>
+                  <strong>{product.productDetails.netQuantityLabel}</strong>
+                </div>
+              )}
+              {product.productDetails.fssai && (
+                <div>
+                  <span>FSSAI Lic. No.</span>
+                  <strong>{product.productDetails.fssai}</strong>
+                </div>
+              )}
+              {product.productDetails.packedBy && (
+                <div>
+                  <span>Packed &amp; Marketed By</span>
+                  <strong>{product.productDetails.packedBy}</strong>
+                </div>
+              )}
+              {product.productDetails.customerCare && (
+                <div>
+                  <span>Customer Care</span>
+                  <strong>{product.productDetails.customerCare}</strong>
+                </div>
+              )}
+              {product.productDetails.email && (
+                <div>
+                  <span>Email</span>
+                  <strong>{product.productDetails.email}</strong>
+                </div>
+              )}
+              {product.productDetails.website && (
+                <div>
+                  <span>Website</span>
+                  <strong>{product.productDetails.website}</strong>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 4. CUSTOMER REVIEWS & TASTING IMPRESSIONS */}
       <section id="pdp-reviews" className="pdp-reviews-section" aria-label="Customer Reviews">
@@ -1191,9 +1355,6 @@ export default function ProductDetail() {
               <span>🍃</span> Explore {product.category} Collection →
             </Link>
           )}
-          <Link to="/tea-maker" style={{ color: "#0b2b1e", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-            <span>♨</span> Interactive Steeping Guide →
-          </Link>
           <Link to="/teaware" style={{ color: "#0b2b1e", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
             <span>☕</span> Handcrafted Teaware &amp; Cups →
           </Link>

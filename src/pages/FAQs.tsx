@@ -8,7 +8,7 @@ import "./FAQs.css";
 type FaqCategory =
   | "All Questions"
   | "Tea Freshness & Origins"
-  | "Brewing & Tea Maker"
+  | "Brewing & Steeping"
   | "Orders & Tracking"
   | "Shipping & Delivery"
   | "Returns & Quality Policy";
@@ -41,22 +41,16 @@ const FAQ_DATA: FaqItem[] = [
     answer: "Thanks to our four-layer multi-barrier foil pouches with airtight zip seals, your tea retains peak aroma and flavor for 18 to 24 months. Keep the pouch zipped tightly in a cool, dry cupboard away from direct sunlight, heat, and strong spices."
   },
 
-  // Brewing & Tea Maker
+  // Brewing & Steeping
   {
     id: "brew-1",
-    category: "Brewing & Tea Maker",
+    category: "Brewing & Steeping",
     question: "Can I re-steep whole leaf teas multiple times?",
     answer: "Yes! High-altitude orthodox whole leaves are crafted for multiple infusions. Delicate green teas can be steeped 2 to 3 times, while high-mountain oolongs and select single-estate black teas can yield 4 to 6 sublime steepings, evolving with subtle new notes each time."
   },
   {
-    id: "brew-2",
-    category: "Brewing & Tea Maker",
-    question: "How does the interactive Tea Maker on the website work?",
-    answer: "Our Tea Maker guide (accessible under /tea-maker) walks you step-by-step through water temperature, leaf-to-water ratios, steeping countdown timers, and optional whole-botanical infusions tailored to your chosen tea category and strength preference."
-  },
-  {
     id: "brew-3",
-    category: "Brewing & Tea Maker",
+    category: "Brewing & Steeping",
     question: "What water temperature should I use for delicate green teas?",
     answer: "Delicate green teas should never be brewed with boiling water, which can scald tender buds and release harsh tannins. We recommend 75°C–80°C for Green teas, 85°C–90°C for Oolongs, and 95°C–100°C for robust Black teas."
   },
@@ -113,7 +107,7 @@ const FAQ_DATA: FaqItem[] = [
 const categories: FaqCategory[] = [
   "All Questions",
   "Tea Freshness & Origins",
-  "Brewing & Tea Maker",
+  "Brewing & Steeping",
   "Orders & Tracking",
   "Shipping & Delivery",
   "Returns & Quality Policy",

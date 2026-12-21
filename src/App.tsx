@@ -54,7 +54,6 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
 const FAQs = lazy(() => import("./pages/FAQs"));
 const TeaCollections = lazy(() => import("./pages/TeaCollections"));
-const TeaMaker = lazy(() => import("./pages/TeaMaker"));
 const WhyLeafly = lazy(() => import("./pages/WhyLeafly"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
@@ -106,7 +105,6 @@ function App() {
                             <Route path="/checkout" element={<Checkout />} />
                             <Route path="/order-success" element={<OrderSuccess />} />
                             <Route path="/orders" element={<Orders />} />
-                            <Route path="/tea-maker" element={<TeaMaker />} />
                             <Route path="/tea-collections" element={<TeaCollections />} />
                             <Route path="/tea-collections/:category" element={<TeaCollections />} />
                             <Route path="/collections" element={<TeaCollections />} />

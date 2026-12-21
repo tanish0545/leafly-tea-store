@@ -13,7 +13,6 @@ const navLinks = [
   { label: "Shop", path: "/shop" },
   { label: "Teaware", path: "/teaware" },
   { label: "Tea Collections", path: "/tea-collections" },
-  { label: "Tea Maker", path: "/tea-maker" },
   { label: "Why Leafly", path: "/why-leafly" },
   { label: "Gifting", path: "/gifting" },
   { label: "Journal", path: "/journal" },

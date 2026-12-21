@@ -272,6 +272,8 @@ export default function Shop() {
           item.category.toLowerCase().includes(q) ||
           item.origin.toLowerCase().includes(q) ||
           (item.description && item.description.toLowerCase().includes(q)) ||
+          (item.productDetails?.ingredients && item.productDetails.ingredients.toLowerCase().includes(q)) ||
+          (item.productDetails?.teaType && item.productDetails.teaType.toLowerCase().includes(q)) ||
           benefits.some((b) => b.toLowerCase().includes(q))
         );
       });
@@ -948,8 +950,10 @@ export default function Shop() {
                 const isWishlisted = isInWishlist(product.id);
                 const isAdding = addingId === product.id;
                 const isAdded = addedId === product.id;
-                const inStock = isProductInStock(product);
+                const isDeactivated = product.isActive === false;
+                const inStock = !isDeactivated && isProductInStock(product);
                 const availableVariants = getProductAvailableVariants(product);
+                const hasRealVariants = Boolean(product.variants && Object.keys(product.variants).length > 0);
                 const currentVariant =
                   cardVariants[product.id] && availableVariants.some((v) => v.key === cardVariants[product.id])
                     ? cardVariants[product.id]
@@ -958,24 +962,29 @@ export default function Shop() {
                   availableVariants.find((v) => v.key === currentVariant) ?? availableVariants[0];
                 const displayPrice = activeVariantData ? activeVariantData.price : product.price;
                 const displayOldPrice = activeVariantData ? activeVariantData.oldPrice : product.oldPrice;
-                const hasDiscount = displayOldPrice && displayOldPrice > displayPrice;
+                const hasDiscount = displayOldPrice && displayOldPrice > displayPrice && displayPrice > 0;
                 const discountPercent = hasDiscount
                   ? Math.round(((displayOldPrice - displayPrice) / displayOldPrice) * 100)
                   : 0;
 
-                const badgeClass = !inStock
-                  ? "badge-out-of-stock"
-                  : product.badge
-                    ? `badge-${product.badge.toLowerCase().replace(/\s+/g, "-")}`
-                    : "badge-standard";
+                const badgeClass = isDeactivated
+                  ? "badge-premium"
+                  : !inStock
+                    ? "badge-out-of-stock"
+                    : product.badge
+                      ? `badge-${product.badge.toLowerCase().replace(/\s+/g, "-")}`
+                      : "badge-standard";
 
                 return (
                   <article
-                    className={`ref-product-card ${!inStock ? "is-out-of-stock" : ""}`}
+                    className={`ref-product-card ${!inStock && !isDeactivated ? "is-out-of-stock" : ""}`}
                     key={product.id}
                   >
                     {/* CARD IMAGE CONTAINER */}
-                    <div className="card-image-box">
+                    <div
+                      className="card-image-box"
+                      style={product.image?.includes("-split.webp") ? { background: "#ffffff" } : undefined}
+                    >
                       <img
                         src={product.image}
                         alt={`Leafly ${product.name} - ${product.origin} ${product.category} tea`}
@@ -989,7 +998,11 @@ export default function Shop() {
                       />
 
                       {/* BADGE */}
-                      {!inStock ? (
+                      {isDeactivated ? (
+                        <span className="card-floating-badge badge-premium">
+                          COMING SOON
+                        </span>
+                      ) : !inStock ? (
                         <span className="card-floating-badge badge-out-of-stock">
                           OUT OF STOCK
                         </span>
@@ -1039,26 +1052,34 @@ export default function Shop() {
                       </h3>
 
                       {/* WEIGHT VARIANT BUTTONS */}
-                      <div className="card-weight-selector" role="group" aria-label="Available weights">
-                        {availableVariants.map((v) => (
-                          <button
-                            key={v.key}
-                            type="button"
-                            className={`card-weight-pill ${currentVariant === v.key ? "active" : ""}`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setCardVariants((prev) => ({ ...prev, [product.id]: v.key }));
-                            }}
-                          >
-                            {v.weight}
-                          </button>
-                        ))}
-                      </div>
+                      {hasRealVariants ? (
+                        <>
+                          <div className="card-weight-selector" role="group" aria-label="Available weights">
+                            {availableVariants.map((v) => (
+                              <button
+                                key={v.key}
+                                type="button"
+                                className={`card-weight-pill ${currentVariant === v.key ? "active" : ""}`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setCardVariants((prev) => ({ ...prev, [product.id]: v.key }));
+                                }}
+                              >
+                                {v.weight}
+                              </button>
+                            ))}
+                          </div>
 
-                      {/* SPECIFICATION LINE */}
-                      <p className="card-specs-line">
-                        {currentVariant}
-                      </p>
+                          {/* SPECIFICATION LINE */}
+                          <p className="card-specs-line">
+                            {currentVariant}
+                          </p>
+                        </>
+                      ) : (
+                        <p className="card-specs-line">
+                          {product.weight || "Loose Leaf"} · Blend
+                        </p>
+                      )}
 
                       {/* RATING ROW */}
                       {(() => {
@@ -1091,18 +1112,26 @@ export default function Shop() {
 
                       {/* PRICE ROW */}
                       <div className="card-price-row">
-                        <strong className="card-price-current">
-                          ₹{displayPrice.toLocaleString("en-IN")}
-                        </strong>
-
-                        {hasDiscount && (
+                        {isDeactivated && displayPrice <= 0 ? (
+                          <strong className="card-price-current" style={{ fontSize: "15px", letterSpacing: "0.4px", color: "#87621c" }}>
+                            Coming Soon
+                          </strong>
+                        ) : (
                           <>
-                            <del className="card-price-old">
-                              ₹{displayOldPrice.toLocaleString("en-IN")}
-                            </del>
-                            <span className="card-discount-tag">
-                              {discountPercent}% OFF
-                            </span>
+                            <strong className="card-price-current">
+                              ₹{displayPrice.toLocaleString("en-IN")}
+                            </strong>
+
+                            {hasDiscount && (
+                              <>
+                                <del className="card-price-old">
+                                  ₹{displayOldPrice.toLocaleString("en-IN")}
+                                </del>
+                                <span className="card-discount-tag">
+                                  {discountPercent}% OFF
+                                </span>
+                              </>
+                            )}
                           </>
                         )}
                       </div>
@@ -1118,6 +1147,19 @@ export default function Shop() {
                         </button>
 
                         {(() => {
+                          if (isDeactivated) {
+                            return (
+                              <button
+                                type="button"
+                                className="card-btn-cart disabled"
+                                disabled
+                                aria-disabled="true"
+                                style={{ opacity: 0.78, cursor: "not-allowed" }}
+                              >
+                                COMING SOON
+                              </button>
+                            );
+                          }
                           if (!inStock) {
                             return (
                               <button

@@ -73,8 +73,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       const matchCategory = product.category?.toLowerCase().includes(trimmed);
       const matchOrigin = product.origin?.toLowerCase().includes(trimmed);
       const matchDesc = product.description?.toLowerCase().includes(trimmed);
+      const matchDetails =
+        product.productDetails?.ingredients?.toLowerCase().includes(trimmed) ||
+        product.productDetails?.teaType?.toLowerCase().includes(trimmed) ||
+        product.productDetails?.intro?.toLowerCase().includes(trimmed) ||
+        product.productDetails?.flavorProfile?.toLowerCase().includes(trimmed);
       const matchBenefits = Array.isArray(product.benefits) && product.benefits.some(b => b.toLowerCase().includes(trimmed));
-      return matchName || matchCategory || matchOrigin || matchDesc || matchBenefits;
+      return matchName || matchCategory || matchOrigin || matchDesc || matchDetails || matchBenefits;
     });
   }, [products, query]);
 
